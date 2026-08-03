@@ -12,7 +12,7 @@
   "dependencies": {
     "gle-components": "^1.0.3",
     "gle-roboflow-components": "^1.0.6",
-    "next": "latest",
+    "next": "^14.2.35",
     "react": "latest",
     "react-dom": "latest",
     "react-webcam": "^7.1.1",
