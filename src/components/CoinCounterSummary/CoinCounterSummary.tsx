@@ -1,6 +1,5 @@
 "use client"
 import styled from "styled-components";
-import { RoboflowObjectDetection } from "gle-roboflow-components";
 import { CoinCounterSummaryProps } from "@/components/CoinCounterSummary/CoinCounterSummary.types";
 
 const CoinCounterSummaryContainer = styled.div`
@@ -10,78 +9,46 @@ const CoinCounterSummaryContainer = styled.div`
   flex-direction: column;
 `
 
+const StatusBar = styled.div`
+  background-color: #000000;
+  color: #AAAAAA;
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 0.25rem 1rem;
+  border-radius: 0 0 6px 6px;
+  letter-spacing: 0.05em;
+`
+
 const CoinCounterSummaryText = styled.div`
   text-align: center;
   margin: 1rem 0;
-  width: 80%;
-
-  @media screen and (max-width: 768px) {
-    width: 100%;
-  }
 `
 
-const CoinCounterSummaryHeader1 = styled.h1`
+const CoinCounterSummaryHeader = styled.h2`
   font-size: 1.8rem;
   font-weight: 600;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 `
 
-const CoinCounterSummaryParagraph = styled.p`
-  font-size: 1rem;
-  font-weight: 400;
-  margin-bottom: 1rem;
+const CoinCount = styled.p`
+  font-size: 3rem;
+  font-weight: 700;
+  color: #4CAF50;
 `
 
-export const CoinCounterSummary = ({detections}: CoinCounterSummaryProps) => {
-    let pennies = 0;
-    let nickels = 0;
-    let dimes = 0;
-    let quarters = 0;
-    let total = 0;
-
-    if (detections) {
-        detections.forEach((detection: RoboflowObjectDetection) => {
-            const detectionClass = detection.class
-            if (!detectionClass) return
-            switch (detectionClass) {
-                case "Penny":
-                    pennies++
-                    break;
-                case "Nickel":
-                    nickels++
-                    break;
-                case "Dime":
-                    dimes++
-                    break;
-                case "Quarter":
-                    quarters++
-                    break;
-            }
-        })
-        total = ((pennies) + (nickels * 5) + (dimes * 10) + (quarters * 25)) / 100;
-    }
-
+export const CoinCounterSummary = ({ count }: CoinCounterSummaryProps) => {
     return (
         <CoinCounterSummaryContainer>
+            <StatusBar>
+                ● 检测完成 · Hough Circle Detection
+            </StatusBar>
             <CoinCounterSummaryText>
-                <CoinCounterSummaryHeader1>
-                    Summary
-                </CoinCounterSummaryHeader1>
-                <CoinCounterSummaryParagraph>
-                    {pennies} Pennies
-                </CoinCounterSummaryParagraph>
-                <CoinCounterSummaryParagraph>
-                    {nickels} Nickels
-                </CoinCounterSummaryParagraph>
-                <CoinCounterSummaryParagraph>
-                    {dimes} Dimes
-                </CoinCounterSummaryParagraph>
-                <CoinCounterSummaryParagraph>
-                    {quarters} Quarters
-                </CoinCounterSummaryParagraph>
-                <CoinCounterSummaryParagraph>
-                    ${total.toFixed(2)} Total
-                </CoinCounterSummaryParagraph>
+                <CoinCounterSummaryHeader>
+                    检测到硬币
+                </CoinCounterSummaryHeader>
+                <CoinCount>
+                    {count} 个
+                </CoinCount>
             </CoinCounterSummaryText>
         </CoinCounterSummaryContainer>
     )

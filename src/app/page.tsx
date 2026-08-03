@@ -1,12 +1,6 @@
 "use client"
 import { useEffect, useState } from "react";
 import styled from "styled-components";
-import {
-    waitForRoboflowModule,
-    RoboflowAuthParams,
-    RoboflowApiProvider,
-    RoboflowClientProvider
-} from "gle-roboflow-components"
 import { CoinCounter } from "@/components/CoinCounter/CoinCounter";
 import { Loading } from "@/components/Loading";
 
@@ -16,39 +10,24 @@ const HomeContainer = styled.div`
   padding: 0 10%
 `
 
-// Roboflow authorization
-const PUBLISHABLE_ROBOFLOW_API_KEY = "rf_1eRKBW2DCNhgsk4TWynWYt8bzEI3"
-const roboflowAuthParams: RoboflowAuthParams = {
-    publishable_key: PUBLISHABLE_ROBOFLOW_API_KEY
-}
-
-// Detection model
-const coinCounterDetectionModel = "cash-counter"
-const coinCounterDetectionModelVersion = "10"
-
 export default function Home() {
-    const [roboflowReady, setRoboflowReady] = useState(false)
+    const [opencvReady, setOpencvReady] = useState(false)
 
     useEffect(() => {
-        waitForRoboflowModule().then(() => {
-            setRoboflowReady(true)
-        })
+        const checkOpencv = setInterval(() => {
+            if ((window as any).cv) {
+                clearInterval(checkOpencv)
+                console.log('OpenCV.js ready')
+                setOpencvReady(true)
+            }
+        }, 100)
+        return () => clearInterval(checkOpencv)
     }, []);
 
     return (
         <HomeContainer>
-            {roboflowReady &&
-                <RoboflowApiProvider roboflowAuthParams={roboflowAuthParams}>
-                    <RoboflowClientProvider>
-                        <CoinCounter coinCounterDetectionModel={coinCounterDetectionModel}
-                                     coinCounterDetectionModelVersion={coinCounterDetectionModelVersion}
-                        />
-                    </RoboflowClientProvider>
-                </RoboflowApiProvider>
-            }
-            {!roboflowReady &&
-                <Loading/>
-            }
+            {opencvReady && <CoinCounter />}
+            {!opencvReady && <Loading />}
         </HomeContainer>
     )
 }

@@ -4,7 +4,7 @@ import { PageLayout } from "@/components/PageLayout/PageLayout";
 
 export const metadata: Metadata = {
     title: 'Coin Counter',
-    description: 'Counting coins using machine learning',
+    description: 'Counting coins using Hough Circle detection',
 }
 
 export default function RootLayout({children}: { children: ReactNode }) {
@@ -18,7 +18,7 @@ export default function RootLayout({children}: { children: ReactNode }) {
                 crossOrigin="anonymous"
                 referrerPolicy="no-referrer"
             />
-            <script src="https://cdn.roboflow.com/0.2.26/roboflow.js"></script>
+            <script async src="https://unpkg.com/opencv.js@1.2.1/opencv.js"></script>
         </head>
         <PageLayout>
             {children}

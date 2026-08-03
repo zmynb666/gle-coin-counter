@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { MdHelp } from "react-icons/md";
 import styled from "styled-components";
-import Image from "next/image";
 import Link from "next/link";
 import {
     Popover,
@@ -19,10 +18,6 @@ const NavContainer = styled.div`
   padding: 1rem 20px 1rem 0;
   color: #efefef;
   background-color: #1D1E20;
-`
-
-const NavImage = styled(Image)`
-  margin: -14px 0
 `
 
 const NavLogo = styled.div`
@@ -49,7 +44,6 @@ export const Navbar = () => {
     return (
         <NavContainer>
             <NavLogo>
-                <NavImage src='./images/avatar.png' className="profile-img" width={48} height={48} alt="Guy's Avatar"/>
                 <Link href="/">
                     Coin Counter
                 </Link>
